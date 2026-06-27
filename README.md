@@ -1,2 +1,88 @@
-# xiaohongshu-archiver
-A Claude Skill that automatically extracts and archives Xiaohongshu (小红书/RED) content into clean, structured Markdown or TXT files.
+# 📕 xiaohongshu-archiver
+
+一个 Claude Skill，将小红书（RED / Xiaohongshu）图文内容自动提取并整理成结构化 Markdown 或 TXT 文件，用于内容存档和收藏整理。
+
+## 功能
+
+- **三种输入方式**：截图/图片、复制粘贴文字、分享链接
+- **灵活提取**：有什么提取什么——标题、正文、标签、作者、日期、互动数据、图片描述，缺失字段自动省略
+- **忠实存档**：保留原始排版、emoji、错别字，不改写不润色
+- **思维导图增强**：自动识别思维导图类截图，额外生成可交互的 React 组件（支持编辑、拖拽排序、颜色自定义、搜索、导出）
+- **批量处理**：多张截图或多条内容一次性整理
+
+## 安装
+
+将 `SKILL.md` 文件放入 Claude 的 skill 目录即可使用。
+
+### Claude Desktop / Claude Code
+
+```bash
+# 放入用户 skill 目录
+cp SKILL.md /path/to/skills/user/xiaohongshu-archiver/SKILL.md
+```
+
+### 手动使用
+
+在 Claude 对话中直接引用 SKILL.md 的内容作为 system prompt 的一部分。
+
+## 触发条件
+
+当满足以下条件时自动触发：
+
+- 提到「小红书」「红书」「xhs」「xiaohongshu」+ 整理/存档/保存/收藏/提取等意图
+- 上传了带有小红书 UI 特征的截图（红色心形点赞、收藏图标、话题标签样式等）
+- 批量上传多张小红书截图或粘贴多条小红书内容
+
+## 输出示例
+
+### 标准图文笔记 → Markdown
+
+```markdown
+# 在成都吃到了人生最好吃的火锅🔥
+
+> 作者：吃货小王 · 2026-06-15
+
+来成都第三天，终于排到了这家传说中的火锅店！！
+真的没有让我失望 😭😭😭
+
+锅底推荐牛油麻辣，微辣就够了姐妹们
+毛肚鲜鸭血嫩豆皮脆，三件套必点 ✅
+
+[图1：红油锅底特写，表面漂浮花椒和干辣椒]
+[图2：毛肚七上八下涮烫中]
+
+---
+
+**标签：** #成都美食# #火锅推荐# #必吃榜#
+
+**互动：** ❤️ 2.3w · ⭐ 1.8w · 💬 892
+
+<!-- 存档于 2026-06-20 -->
+```
+
+### 思维导图截图 → 可交互组件
+
+自动识别思维导图类截图，生成支持以下功能的 React 组件：
+
+- 双击编辑节点文字
+- ▶/▼ 展开折叠分支
+- 拖拽排序（同级重排 + 跨层级移动）
+- 点击色块自定义分支颜色（20 色调色盘）
+- 关键词搜索过滤
+- 导出 .md / .json 文件
+
+## 文件结构
+
+```
+xiaohongshu-archiver/
+├── SKILL.md          # 核心 skill 文件
+├── README.md         # 本文件
+├── LICENSE           # MIT License
+└── examples/
+    ├── output-post.md        # 标准帖子输出示例
+    └── output-mindmap.md     # 思维导图文本输出示例
+```
+
+## License
+
+MIT
